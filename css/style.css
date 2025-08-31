@@ -1,0 +1,355 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: hsl(201, 56%, 16%);
+}
+
+.form {
+  padding: 1.5rem;
+}
+.form__title {
+  font-size: 1.5rem;
+}
+.form__input-box {
+  margin-bottom: 1.5rem;
+}
+.form__input-box.error .form__input-content input {
+  border: 1px solid hsl(4, 69%, 50%);
+}
+.form__input-box.error .form__input-content span {
+  border: 1px solid hsl(4, 69%, 50%);
+  background-color: hsl(4, 69%, 50%);
+  color: hsl(0, 0%, 100%);
+}
+.form__input-content {
+  position: relative;
+}
+.form__input-content.active input[type=text] {
+  border: 1px solid hsl(61, 70%, 52%);
+  outline: 1px solid transparent;
+}
+.form__input-content.active .form__input-info {
+  background-color: hsl(61, 70%, 52%);
+  border: 1px solid hsl(61, 70%, 52%);
+  color: hsl(201, 56%, 16%);
+}
+.form__input-info {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  background-color: hsl(202, 86%, 94%);
+  border: 1px solid hsl(200, 24%, 40%);
+  font-weight: bold;
+  color: hsl(200, 24%, 40%);
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+.form__input-info--left {
+  left: 0;
+  border-radius: 5px 0 0 5px;
+  border-right: 1px solid transparent;
+}
+.form__input-info--right {
+  right: 0;
+  border-radius: 0 5px 5px 0;
+  border-left: 1px solid transparent;
+}
+.form input[type=text] {
+  display: block;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid hsl(200, 24%, 40%);
+  width: 100%;
+  height: 48px;
+  border-radius: 5px;
+  color: hsl(201, 56%, 16%);
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: border 0.3s;
+}
+.form input[type=text]:focus {
+  outline: 1px solid transparent;
+}
+.form__input-box--amount input[type=text] {
+  padding-left: 5rem;
+  padding-left: calc(45.67px + 1.2rem);
+}
+.form__label {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: hsl(200, 24%, 40%);
+}
+.form__radio-box {
+  margin: 1.5rem 0;
+}
+.form__radio input, .form__checkbox input {
+  position: relative;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  margin: 0;
+  width: unset;
+}
+.form__radio {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  margin-top: 0.7rem;
+  transition: border 0.3s, background-color 0.3s;
+  max-height: 48px;
+  border: 1px solid hsl(200, 24%, 40%);
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+.form__radio.checked {
+  border: 1px solid hsl(61, 70%, 52%);
+  background-color: hsla(61, 70%, 52%, 0.247);
+}
+.form__radio:first-of-type {
+  margin-top: 0;
+}
+.form__radio input {
+  margin-top: 0.1rem;
+  min-width: 20px;
+  height: 20px;
+  border: 2px solid hsl(200, 24%, 40%);
+  border-radius: 50%;
+  transition: border 0.3s;
+}
+.form__radio input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  background-color: hsl(61, 70%, 52%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.form__radio input:checked {
+  border: 2px solid hsl(61, 70%, 52%);
+}
+.form__radio input:checked::before {
+  opacity: 1;
+}
+.form__error {
+  margin-top: 0.7rem;
+  color: hsl(4, 69%, 50%);
+  font-size: 0.88rem;
+}
+
+.results {
+  background-color: hsl(201, 56%, 16%);
+  color: hsl(203, 41%, 72%);
+  padding: 2rem 1.5rem;
+}
+
+.result__title {
+  margin: 1rem 0;
+  color: hsl(0, 0%, 100%);
+}
+.result__text {
+  line-height: 150%;
+}
+.result--empty {
+  text-align: center;
+}
+.result--complete {
+  display: none;
+}
+.result--complete .result__title {
+  margin: 0 0 1rem;
+}
+
+.calc {
+  padding: 1.3rem 1rem;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  border-top: 4px solid hsl(61, 70%, 52%);
+  background-color: hsl(203, 57%, 11%);
+}
+.calc__monthly {
+  border-bottom: 1px solid hsla(199, 24%, 45%, 0.466);
+}
+.calc__monthly-num, .calc__total-num {
+  font-weight: bold;
+}
+.calc__monthly-num {
+  padding: 0.5rem 0 1rem;
+  color: hsl(61, 70%, 52%);
+  font-size: 2.44rem;
+}
+.calc__total {
+  margin-top: 1.2rem;
+}
+.calc__total-num {
+  margin-top: 0.7rem;
+  color: hsl(0, 0%, 100%);
+  font-size: 1.44rem;
+}
+
+.btn-clear, .btn-submit {
+  border: none;
+}
+.btn-clear {
+  margin: 0.7rem 0 1.6rem;
+  background: none;
+  color: hsl(200, 24%, 40%);
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem 0 0.8rem;
+  width: 100%;
+  border-radius: 200px;
+  background-color: hsl(61, 70%, 52%);
+  color: hsl(201, 56%, 16%);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.btn-submit img {
+  margin-bottom: 0.3rem;
+  width: 25px;
+}
+
+@media (width >= 48rem) {
+  main {
+    min-height: 100vh;
+    background-color: hsl(201, 56%, 16%);
+  }
+  .form {
+    background-color: hsl(0, 0%, 100%);
+  }
+}
+@media (width >= 64rem) {
+  main,
+  .container {
+    display: grid;
+    background-color: hsl(0, 0%, 100%);
+  }
+  main {
+    background-color: hsl(202, 86%, 94%);
+    place-items: center;
+  }
+  .container {
+    grid-template-columns: 1fr 1fr;
+    margin: 0 auto;
+    max-width: 1010px;
+    border-radius: 23px;
+    overflow: hidden;
+  }
+  header,
+  .form__data {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form {
+    padding: 2.5rem;
+  }
+  .form__header {
+    margin-bottom: 2.6rem;
+  }
+  .form__data {
+    gap: 1.4rem;
+    margin-top: 1.6rem;
+  }
+  .form__input-content input,
+  .form__input-content .form__input-info {
+    transition: border 0.3s;
+  }
+  .form__input-content:hover input {
+    border: 1px solid hsl(203, 57%, 11%);
+  }
+  .form__input-content:hover .form__input-info {
+    border-top: 1px solid hsl(203, 57%, 11%);
+    border-bottom: 1px solid hsl(203, 57%, 11%);
+  }
+  .form__input-content:hover .form__input-info--left {
+    border-left: 1px solid hsl(203, 57%, 11%);
+  }
+  .form__input-content:hover .form__input-info--right {
+    border-right: 1px solid hsl(203, 57%, 11%);
+  }
+  .form__input-content.active .form__input-info {
+    border-top: 1px solid hsl(61, 70%, 52%);
+    border-bottom: 1px solid hsl(61, 70%, 52%);
+  }
+  .form__input-content.active .form__input-info--left {
+    border-left: 1px solid hsl(61, 70%, 52%);
+  }
+  .form__input-content.active .form__input-info--right {
+    border-right: 1px solid hsl(61, 70%, 52%);
+  }
+  .form__input-box {
+    margin-bottom: 0;
+  }
+  .form__radio-box {
+    margin: 1rem 0 2.5rem;
+  }
+  .form__radio:hover {
+    border: 1px solid hsl(61, 70%, 52%);
+  }
+  .results {
+    display: grid;
+    padding: 2.5rem 2.5rem;
+    border-radius: 0 0 0 80px;
+  }
+  .result--empty {
+    place-self: center;
+  }
+  .result--complete {
+    place-self: unset;
+  }
+  .calc {
+    padding: 1.9rem 2rem;
+  }
+  .calc__monthly-num {
+    font-size: 3.44rem;
+  }
+  button,
+  .form__input-content,
+  .form__radio,
+  input {
+    cursor: pointer;
+  }
+  .btn-clear {
+    margin: 0;
+    transition: color 0.3s;
+  }
+  .btn-clear:hover {
+    color: hsl(201, 56%, 16%);
+  }
+  .btn-submit {
+    padding: 1rem 2.5rem 0.8rem;
+    width: unset;
+    transition: background-color 0.3s;
+  }
+  .btn-submit:hover {
+    background-color: hsla(61, 70%, 52%, 0.562);
+  }
+}/*# sourceMappingURL=style.css.map */

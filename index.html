@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Frontend Mentor | Mortgage repayment calculator</title>
+  <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <div class="container">
+
+      <form class="form">
+        <header class="form__header">
+          <h1 class="form__title">Mortgage Calculator</h1>
+          <button type="button" class="btn-clear">Clear All</button>
+        </header>
+        <div class="form__input-box form__input-box--amount">
+          <label class="form__label">Mortgage Amount</label>
+          <div class="form__input-content">
+            <input class="amount" type="text" minlength="5" maxlength="8" class="form__input">
+            <span class="form__input-info form__input-info--left">£</span>
+          </div>
+          <p class="form__error"></p>
+        </div>
+
+        <div class="form__data">
+          <div class="form__input-box">
+            <label class="form__label">Mortgage Term</label>
+            <div class="form__input-content">
+              <input class="term" type="text" maxlength="2" class="form__input">
+              <span class="form__input-info form__input-info--right">years</span>
+            </div>
+            <p class="form__error"></p>
+          </div>
+          <div class="form__input-box">
+            <label class="form__label">Interest Rate</label>
+            <div class="form__input-content">
+              <input class="rate" type="text" maxlength="5" class="form__input">
+              <span class="form__input-info form__input-info--right">%</span>
+            </div>
+            <p class="form__error"></p>
+          </div>
+        </div>
+
+        <div class="form__radio-box">
+          <span class="form__label">Mortgage Type</span>
+          <label class="form__radio">
+            <input type="radio" name="type" value="repayment" />
+            <span>Repayment</span>
+          </label>
+          <label class="form__radio">
+            <input type="radio" name="type" value="interest" />
+            <span>Interest Only</span>
+          </label>
+          <p class="form__error"></p>
+        </div>
+        <button type="submit" class="btn-submit"><img src="./assets/images/icon-calculator.svg"><span>Calculate
+            Repayments</span></button>
+      </form>
+
+      <section class="results">
+        <div class="result result--empty">
+          <img src="./assets/images/illustration-empty.svg" alt="calculator img">
+          <h2 class="result__title">Results shown here</h2>
+          <p class="result__text">Complete the form and click “calculate repayments” to see what
+            your monthly repayments would be.</p>
+        </div>
+
+        <div class="result result--complete">
+          <h2 class="result__title">Your results</h2>
+          <p class="result__text">Your results are shown below based on the information you provided.
+            To adjust the results, edit the form and click “calculate repayments” again.</p>
+          <div class="calc">
+            <div class="calc__monthly">
+              <p class="calc__text">Your monthly repayments</p>
+              <p class="calc__monthly-num"></p>
+            </div>
+            <div class="calc__total">
+              <p class="calc__text">Total you'll repay over the term</p>
+              <p class="calc__total-num"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>

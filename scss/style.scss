@@ -1,0 +1,462 @@
+$lime: hsl(61, 70%, 52%);
+$lime-hover: hsla(61, 70%, 52%, 0.562);
+$lime-active: hsla(61, 70%, 52%, 0.247);
+$red: hsl(4, 69%, 50%);
+
+$white: hsl(0, 0%, 100%);
+$slate-100: hsl(202, 86%, 94%);
+$slate-300: hsl(203, 41%, 72%);
+$slate-500: hsl(200, 26%, 54%);
+$slate-700: hsl(200, 24%, 40%);
+$slate-900: hsl(201, 56%, 16%);
+$slate-dark: hsl(203, 57%, 11%);
+$slate-border: hsla(199, 24%, 45%, 0.466);
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 16px;
+}
+
+body {
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	color: $slate-900;
+}
+
+.form {
+	padding: 1.5rem;
+
+	&__title {
+		font-size: 1.5rem;
+	}
+
+	&__input-box {
+		margin-bottom: 1.5rem;
+
+		&.error {
+			.form__input-content input {
+				border: 1px solid $red;
+			}
+
+			.form__input-content span {
+				border: 1px solid $red;
+				background-color: $red;
+				color: $white;
+			}
+		}
+	}
+
+	&__input-content {
+		position: relative;
+
+		&.active {
+			input[type='text'] {
+				border: 1px solid $lime;
+				outline: 1px solid transparent;
+			}
+
+			.form__input-info {
+				background-color: $lime;
+				border: 1px solid $lime;
+				color: $slate-900;
+			}
+		}
+	}
+
+	&__input-info {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		height: 100%;
+		padding: 0 1rem;
+		display: flex;
+		align-items: center;
+		background-color: $slate-100;
+		border: 1px solid $slate-700;
+		font-weight: bold;
+		color: $slate-700;
+		font-size: 1.1rem;
+		transition: all 0.3s;
+
+		&--left {
+			left: 0;
+			border-radius: 5px 0 0 5px;
+			border-right: 1px solid transparent;
+		}
+
+		&--right {
+			right: 0;
+			border-radius: 0 5px 5px 0;
+			border-left: 1px solid transparent;
+		}
+	}
+
+	input[type='text'] {
+		display: block;
+		padding: 0.8rem 1.2rem;
+		border: 1px solid $slate-700;
+		width: 100%;
+		height: 48px;
+		border-radius: 5px;
+		color: $slate-900;
+		font-size: 1.1rem;
+		font-weight: bold;
+		transition: border 0.3s;
+
+		&:focus {
+			outline: 1px solid transparent;
+		}
+	}
+
+	&__input-box--amount {
+		input[type='text'] {
+			padding-left: 5rem;
+			padding-left: calc(45.67px + 1.2rem);
+		}
+	}
+
+	&__label {
+		display: inline-block;
+		margin-bottom: 0.7rem;
+		color: $slate-700;
+	}
+
+	&__radio-box {
+		margin: 1.5rem 0;
+	}
+
+	&__radio input,
+	&__checkbox input {
+		position: relative;
+		-webkit-appearance: none;
+		appearance: none;
+		margin: 0;
+		width: unset;
+	}
+
+	&__radio {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.2rem;
+		margin-top: 0.7rem;
+		transition: border 0.3s, background-color 0.3s;
+		max-height: 48px;
+		border: 1px solid $slate-700;
+		border-radius: 5px;
+		font-size: 1.1rem;
+		font-weight: bold;
+
+		&.checked {
+			border: 1px solid $lime;
+			background-color: $lime-active;
+		}
+
+		&:first-of-type {
+			margin-top: 0;
+		}
+
+		input {
+			margin-top: 0.1rem;
+			min-width: 20px;
+			height: 20px;
+			border: 2px solid $slate-700;
+			border-radius: 50%;
+			transition: border 0.3s;
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: 3px;
+				left: 3px;
+				width: 10px;
+				height: 10px;
+				background-color: $lime;
+				border-radius: 50%;
+				opacity: 0;
+				transition: opacity 0.3s;
+			}
+
+			&:checked {
+				border: 2px solid $lime;
+			}
+
+			&:checked::before {
+				opacity: 1;
+			}
+		}
+	}
+
+	&__error {
+		margin-top: 0.7rem;
+		color: $red;
+		font-size: 0.88rem;
+	}
+}
+
+// result
+
+.results {
+	background-color: $slate-900;
+	color: $slate-300;
+	padding: 2rem 1.5rem;
+}
+
+.result {
+	&__title {
+		margin: 1rem 0;
+		color: $white;
+	}
+
+	&__text {
+		line-height: 150%;
+	}
+
+	&--empty {
+		text-align: center;
+	}
+
+	&--complete {
+		display: none;
+
+		.result__title {
+			margin: 0 0 1rem;
+		}
+	}
+}
+
+.calc {
+	padding: 1.3rem 1rem;
+	margin-top: 1.5rem;
+	border-radius: 8px;
+	border-top: 4px solid $lime;
+	background-color: $slate-dark;
+
+	&__monthly {
+		border-bottom: 1px solid $slate-border;
+	}
+
+	&__monthly-num,
+	&__total-num {
+		font-weight: bold;
+	}
+
+	&__monthly-num {
+		padding: 0.5rem 0 1rem;
+		color: $lime;
+		font-size: 2.44rem;
+	}
+
+	&__total {
+		margin-top: 1.2rem;
+	}
+
+	&__total-num {
+		margin-top: 0.7rem;
+		color: $white;
+		font-size: 1.44rem;
+	}
+}
+
+// btns
+
+.btn {
+	&-clear,
+	&-submit {
+		border: none;
+	}
+
+	&-clear {
+		margin: 0.7rem 0 1.6rem;
+		background: none;
+		color: $slate-700;
+		font-size: 1.05rem;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	&-submit {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8rem;
+		padding: 1rem 0 0.8rem;
+		width: 100%;
+		border-radius: 200px;
+		background-color: $lime;
+		color: $slate-900;
+		font-size: 1.15rem;
+		font-weight: bold;
+
+		img {
+			margin-bottom: 0.3rem;
+			width: 25px;
+		}
+	}
+}
+
+@media (width >= 48rem) {
+	main {
+		min-height: 100vh;
+		background-color: $slate-900;
+	}
+
+	.form {
+		background-color: $white;
+	}
+}
+
+@media (width >= 64rem) {
+	main,
+	.container {
+		display: grid;
+		background-color: $white;
+	}
+
+	main {
+		background-color: $slate-100;
+		place-items: center;
+	}
+
+	.container {
+		grid-template-columns: 1fr 1fr;
+		margin: 0 auto;
+		max-width: 1010px;
+		border-radius: 23px;
+		overflow: hidden;
+	}
+
+	header,
+	.form__data {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.form {
+		padding: 2.5rem;
+
+		&__header {
+			margin-bottom: 2.6rem;
+		}
+
+		&__data {
+			gap: 1.4rem;
+			margin-top: 1.6rem;
+		}
+
+		&__input-content {
+			input,
+			.form__input-info {
+				transition: border 0.3s;
+			}
+
+			&:hover {
+				input {
+					border: 1px solid $slate-dark;
+				}
+
+				.form__input-info {
+					border-top: 1px solid $slate-dark;
+					border-bottom: 1px solid $slate-dark;
+
+					&--left {
+						border-left: 1px solid $slate-dark;
+					}
+
+					&--right {
+						border-right: 1px solid $slate-dark;
+					}
+				}
+			}
+
+			&.active {
+				.form__input-info {
+					border-top: 1px solid $lime;
+					border-bottom: 1px solid $lime;
+
+					&--left {
+						border-left: 1px solid $lime;
+					}
+
+					&--right {
+						border-right: 1px solid $lime;
+					}
+				}
+			}
+		}
+
+		&__input-box {
+			margin-bottom: 0;
+		}
+
+		&__radio-box {
+			margin: 1rem 0 2.5rem;
+		}
+
+		&__radio {
+			&:hover {
+				border: 1px solid $lime;
+			}
+		}
+	}
+
+	.results {
+		display: grid;
+		padding: 2.5rem 2.5rem;
+		border-radius: 0 0 0 80px;
+	}
+
+	.result {
+		&--empty {
+			place-self: center;
+		}
+
+		&--complete {
+			place-self: unset;
+		}
+	}
+
+	.calc {
+		padding: 1.9rem 2rem;
+	}
+
+	.calc__monthly-num {
+		font-size: 3.44rem;
+	}
+
+	// btns
+	button,
+	.form__input-content,
+	.form__radio,
+	input {
+		cursor: pointer;
+	}
+
+	.btn-clear {
+		margin: 0;
+		transition: color 0.3s;
+
+		&:hover {
+			color: $slate-900;
+		}
+	}
+
+	.btn-submit {
+		padding: 1rem 2.5rem 0.8rem;
+		width: unset;
+		transition: background-color 0.3s;
+
+		&:hover {
+			background-color: $lime-hover;
+		}
+	}
+}
